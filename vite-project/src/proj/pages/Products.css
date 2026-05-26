@@ -1,0 +1,301 @@
+.products-page{
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(
+        135deg,
+        #f8f5f0,
+        #e7d7c9,
+        #d6bfa9
+    );
+}
+
+/* TITLE */
+
+.main-title{
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 35px;
+    font-weight: 800;
+    color: #5c4033;
+}
+
+/* =========================
+        GRID
+========================= */
+
+.products-grid{
+    display: grid;
+
+    /* EXACTLY 4 PRODUCTS PER ROW */
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+/* =========================
+        CARD
+========================= */
+
+.product-card{
+    background: #fffaf5;
+    border: 1px solid #e6d5c3;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.4s;
+
+    /* SMALLER CARD */
+    max-width: 300px;
+
+    margin: auto;
+}
+
+.product-card:hover{
+    transform: translateY(-6px);
+
+    box-shadow:
+    0 10px 25px rgba(166,123,91,0.25);
+}
+
+/* IMAGE */
+
+.product-card img{
+    width: 100%;
+    height: 180px;   /* SMALLER IMAGE */
+    object-fit: cover;
+}
+
+/* =========================
+        CONTENT
+========================= */
+
+.product-content{
+    padding: 15px;
+}
+
+.product-content h2{
+    color: #5c4033;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.category{
+    color: #8b5e3c;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.price{
+    color: #a67b5b;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =========================
+        BUTTON ROW
+========================= */
+
+.button-row{
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+        BUTTONS
+========================= */
+
+button{
+    border: none;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+/* BUY */
+
+.cart-btn{
+    background: #a67b5b;
+    color: white;
+}
+
+.cart-btn:hover{
+    background: #8b5e3c;
+}
+
+/* WISHLIST */
+
+.wish-btn{
+    background: #e7d7c9;
+    color: #5c4033;
+}
+
+.wish-btn:hover{
+    background: #d6bfa9;
+}
+
+/* ABOUT */
+
+.about-btn{
+    background: #f5ebe0;
+    color: #5c4033;
+}
+
+.about-btn:hover{
+    background: #e6d5c3;
+}
+
+/* REVIEW */
+
+.review-btn{
+    background: #c8a27a;
+    color: white;
+}
+
+.review-btn:hover{
+    background: #a67b5b;
+}
+
+/* =========================
+        POPUP
+========================= */
+
+.popup{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.45);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index: 999;
+}
+
+.popup-box{
+    background:#fffaf5;
+    padding:25px;
+    border-radius:18px;
+    width:400px;
+    text-align:center;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* POPUP IMAGE */
+
+.popup-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+/* CLOSE BUTTON */
+
+.close-btn{
+    margin-top:15px;
+    background:#a67b5b;
+    color:white;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+.close-btn:hover{
+    background:#8b5e3c;
+}
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+@media(max-width:1200px){
+
+    .products-grid{
+        grid-template-columns: repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:900px){
+
+    .products-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .products-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .main-title{
+        font-size: 36px;
+    }
+
+} .category-buttons button{
+
+    background: linear-gradient(
+        135deg,
+        #a67b5b,
+        #8b5e3c
+    );
+
+    color: #fffaf5;
+
+    border: 2px solid #d6bfa9;
+
+    padding: 12px 24px;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.35s ease;
+
+    box-shadow:
+    0 4px 12px rgba(92,64,51,0.15);
+}
+
+/* HOVER EFFECT */
+
+.category-buttons button:hover{
+
+    background: linear-gradient(
+        135deg,
+        #d6bfa9,
+        #e7d7c9
+    );
+
+    color: #5c4033;
+
+    transform:
+    translateY(-4px)
+    scale(1.04);
+
+    box-shadow:
+    0 8px 20px rgba(92,64,51,0.25);
+}
+
+/* ACTIVE CLICK EFFECT */
+
+.category-buttons button:active{
+
+    transform: scale(0.96);
+}

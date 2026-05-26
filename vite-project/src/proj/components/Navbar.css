@@ -1,0 +1,274 @@
+/* ===================================================
+            BROWN • CREAM • OFF-WHITE NAVBAR UI
+=================================================== */
+
+/* ===== NAVBAR ===== */
+
+.custom-navbar{
+
+    background: #f8f5f0;
+
+    padding: 18px 0;
+
+    border-bottom: 2px solid #e6d5c3;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.05);
+
+}
+
+/* ===== CONTAINER ===== */
+
+.custom-navbar .container{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+/* ===== LOGO ===== */
+
+.logo{
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    color: #7b5e57 !important;
+
+    letter-spacing: 1px;
+
+    transition: 0.4s;
+}
+
+/* LOGO HOVER */
+
+.logo:hover{
+
+    color: #5c4033 !important;
+
+    transform: scale(1.05);
+
+}
+
+/* ===== NAVBAR MENU ===== */
+
+.navbar-collapse{
+
+    justify-content: flex-end;
+
+}
+
+/* ===== NAV GRID ===== */
+
+.navbar-nav{
+
+    display: grid;
+
+    grid-template-columns: repeat(6, auto);
+
+    /* FIX: Increased vertical gap and added !important to override framework defaults */
+    row-gap: 25px !important;
+
+    column-gap: 12px;
+
+    /* FIX: Changed from center to stretch to allow proper spacing between grid rows */
+    align-items: stretch;
+}
+
+/* ===== NAV LINKS ===== */
+
+.custom-link{
+
+    background: #fffaf5;
+
+    color: #6f4e37 !important;
+
+    padding: 10px 20px !important;
+
+    border-radius: 14px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    min-width: 130px;
+
+    transition: 0.4s;
+
+    border: 1px solid #e6d5c3;
+
+    box-shadow:
+    0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* ===== HOVER ===== */
+
+.custom-link:hover{
+
+    background:
+    linear-gradient(
+    to right,
+    #c8a27a,
+    #a67b5b
+    );
+
+    color: #fffaf5 !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+    0 10px 20px rgba(166,123,91,0.35);
+
+}
+
+/* ===== PROFILE BUTTON ===== */
+
+.profile-btn{
+
+    background:
+    linear-gradient(
+    to right,
+    #b08968,
+    #ddb892
+    );
+
+    color: #fffaf5;
+
+    padding: 10px 20px;
+
+    border-radius: 35px;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    min-width: 150px;
+
+    text-align: center;
+
+    transition: 0.4s;
+
+    border: 1px solid #c8a27a;
+
+    box-shadow:
+    0 6px 15px rgba(176,137,104,0.35);
+
+}
+
+/* PROFILE HOVER */
+
+.profile-btn:hover{
+
+    background:
+    linear-gradient(
+    to right,
+    #8b5e3c,
+    #c8a27a
+    );
+
+    color: #ffffff;
+
+    transform: scale(1.05);
+
+    box-shadow:
+    0 10px 25px rgba(139,94,60,0.45);
+
+}
+
+/* ===== TOGGLER ===== */
+
+.navbar-toggler{
+
+    background: #fffaf5;
+
+    border: none;
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+}
+
+/* REMOVE BOOTSTRAP OUTLINE */
+
+.navbar-toggler:focus{
+
+    box-shadow: none;
+
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:1200px){
+
+    .navbar-nav{
+
+        grid-template-columns: repeat(4, auto);
+
+    }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:992px){
+
+    .navbar-collapse{
+
+        margin-top: 20px;
+
+        padding: 20px;
+
+        border-radius: 20px;
+
+        background: #f8f5f0;
+
+    }
+
+    .navbar-nav{
+
+        grid-template-columns: repeat(2,1fr);
+
+        width: 100%;
+        
+        /* Ensures spacing stays consistent on tablet dropdown layout */
+        row-gap: 20px !important; 
+    }
+
+    .custom-link,
+    .profile-btn{
+
+        width: 100%;
+    }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:576px){
+
+    .navbar-nav{
+
+        grid-template-columns: 1fr;
+        
+        row-gap: 15px !important;
+    }
+
+    .logo{
+
+        font-size: 30px;
+    }
+
+}

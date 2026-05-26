@@ -1,0 +1,230 @@
+/* ===== LOGIN PAGE ===== */
+
+.login-page{
+    min-height: 100vh;
+    background: linear-gradient(135deg,#f8f5f0,#e7d7c9,#d6bfa9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow: hidden;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.login-container{
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    background: #fffaf5;
+    border-radius: 35px;
+    overflow: hidden;
+    border: 1px solid #e6d5c3;
+    box-shadow: 0 15px 40px rgba(92,64,51,0.15);
+}
+
+/* ===== LEFT SIDE ===== */
+
+.login-left{
+    padding: 60px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(135deg,#8b5e3c,#c8a27a);
+    position: relative;
+    transition: 0.4s;
+}
+
+/* LEFT HOVER */
+
+.login-left:hover{
+    filter: brightness(1.05);
+}
+
+/* LEFT TITLE */
+
+.login-left h1{
+    color: #fffaf5;
+    font-size: 60px;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* LEFT TEXT */
+
+.login-left p{
+    color: #f5ebe0;
+    line-height: 1.8;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* IMAGE */
+
+.login-left img{
+    width: 100%;
+    border-radius: 25px;
+    transition: 0.4s;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+/* IMAGE HOVER */
+
+.login-left img:hover{
+    transform: scale(1.04);
+    box-shadow: 0 12px 25px rgba(139,94,60,0.35);
+}
+
+/* ===== RIGHT SIDE ===== */
+
+.login-right{
+    padding: 60px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* RIGHT TITLE */
+
+.login-right h2{
+    text-align: center;
+    font-size: 45px;
+    margin-bottom: 35px;
+    background: linear-gradient(to right,#8b5e3c,#c8a27a);
+   -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+}
+
+/* ===== FORM ===== */
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* INPUTS */
+
+form input{
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e6d5c3;
+    outline: none;
+    border-radius: 16px;
+    background: #f8f5f0;
+    color: #5c4033;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* PLACEHOLDER */
+
+form input::placeholder{
+    color: #a67b5b;
+}
+
+/* FOCUS */
+
+form input:focus{
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(139,94,60,0.25);
+    border-color: #c8a27a;
+}
+
+/* BUTTON */
+
+form button{
+    padding: 16px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(to right,#8b5e3c,#c8a27a);
+    color: #fffaf5;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* BUTTON HOVER */
+
+form button:hover{
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(139,94,60,0.35);
+    letter-spacing: 1px;
+}
+
+/* ===== POPUP ===== */
+.success-popup{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+}
+
+.popup-box{
+    background: linear-gradient(to right,#8b5e3c,#c8a27a);
+    color: #fffaf5;
+    padding: 22px 35px;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 15px 40px rgba(92,64,51,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: popup 0.4s ease;
+}
+
+.popup-box span{
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes popup{
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+    .login-container{
+        grid-template-columns: 1fr;
+    }
+
+    .login-left,
+    .login-right{
+        padding: 35px;
+    }
+
+    .login-left h1{
+        font-size: 42px;
+    }
+
+    .login-right h2{
+        font-size: 35px;
+    }
+}

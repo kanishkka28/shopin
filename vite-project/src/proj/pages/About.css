@@ -1,0 +1,187 @@
+/* ===================================================
+        ABOUT PAGE • BROWN • CREAM THEME
+=================================================== */
+
+/* ===== FULL PAGE BACKGROUND ===== */
+
+.page-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f5f0, #e7d7c9, #d6bfa9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+}
+
+/* ===== ABOUT BOX ===== */
+
+.about-box {
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+    background: rgba(255, 250, 245, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid #e6d5c3;
+    border-radius: 28px;
+    padding: 40px;
+    color: #5c4033;
+    box-shadow: 0 10px 35px rgba(166, 123, 91, 0.2);
+    transition: 0.5s ease;
+    overflow: visible;
+    position: relative;
+}
+
+/* ===== GLOW EFFECT ===== */
+
+.about-box::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #d2b48c;
+    filter: blur(140px);
+    top: -80px;
+    left: -80px;
+    opacity: 0.35;
+    z-index: 0;
+}
+
+.about-box::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #f5ebe0;
+    filter: blur(140px);
+    bottom: -80px;
+    right: -80px;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* ===== HOVER EFFECT ===== */
+
+.about-box:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 15px 45px rgba(166, 123, 91, 0.35);
+}
+
+/* ===== HEADING ===== */
+
+.about-box h1 {
+    font-size: 52px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.2;
+    background: linear-gradient(to right, #8b5e3c, #c8a27a);
+     -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== IMAGE ===== */
+
+.about-box img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 22px;
+    transition: 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.about-box img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 35px rgba(166, 123, 91, 0.4);
+}
+
+/* ===== PRODUCT NAME ===== */
+
+.about-box h3 {
+    margin-top: 30px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #5c4033;
+    position: relative;
+    z-index: 1;
+    transition: 0.4s;
+    line-height: 1.3;
+}
+
+.about-box h3:hover {
+    color: #8b5e3c;
+    letter-spacing: 1px;
+}
+
+/* ===== DESCRIPTION ===== */
+
+.about-box p {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #6f5b4b;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== FEATURES ===== */
+
+.about-box ul {
+    margin-top: 30px;
+    list-style: none;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.about-box ul li {
+    background: rgba(255, 250, 245, 0.9);
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 17px;
+    transition: 0.4s ease;
+    border: 1px solid #e6d5c3;
+    border-left: 4px solid #a67b5b;
+    color: #5c4033;
+}
+
+.about-box ul li:hover {
+    transform: translateX(10px);
+    background: linear-gradient(to right, #a67b5b, #d2b48c);
+    color: #fffaf5;
+    box-shadow: 0 8px 25px rgba(166, 123, 91, 0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .about-box {
+        padding: 25px;
+        margin: 20px;
+    }
+
+    .about-box h1 {
+        font-size: 36px;
+    }
+
+    .about-box h3 {
+        font-size: 28px;
+    }
+
+    .about-box img {
+        height: 280px;
+    }
+
+    .about-box p {
+        font-size: 16px;
+    }
+}
