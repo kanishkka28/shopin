@@ -22,24 +22,49 @@ function Login() {
   };
 
   // HANDLE SUBMIT
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    setSubmitted(true);
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
-    // RESET FORM AFTER LOGIN
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      username: "",
-      password: ""
-    });
+      const data = await response.json();
 
-    // AUTO HIDE POPUP AFTER 2.5s
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 2500);
+      if (response.ok) {
+        setSubmitted(true);
+
+        // RESET FORM
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          username: "",
+          password: ""
+        });
+
+        // HIDE POPUP
+        setTimeout(() => {
+          setSubmitted(false);
+        }, 2500);
+
+        console.log("Saved Successfully:", data);
+      } else {
+        alert(data.message || "Failed to save data");
+      }
+
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Server Error. Please try again.");
+    }
   };
 
   return (
@@ -50,7 +75,9 @@ function Login() {
         {/* LEFT */}
         <div className="login-left">
           <h1>Welcome Back</h1>
-          <p>Login to continue your premium shopping experience with Borrowhub.</p>
+          <p>
+            Login to continue your premium shopping experience with Borrowhub.
+          </p>
 
           <img
             src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"
@@ -120,7 +147,7 @@ function Login() {
 
       </div>
 
-      {/* CLEAN POPUP */}
+      {/* SUCCESS POPUP */}
       {submitted && (
         <div className="success-popup">
           <div className="popup-box">

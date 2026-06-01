@@ -4,30 +4,74 @@ import "./Cart.css";
 function Cart() {
 
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Load cart from localStorage
+  /* ==============================
+     FETCH CART ITEMS
+  ============================== */
+
   useEffect(() => {
 
-    const savedCart =
-      JSON.parse(localStorage.getItem("cart")) || [];
-
-    setItems(savedCart);
+    fetchCartItems();
 
   }, []);
 
-  // Remove item
-  const removeItem = (id) => {
+  const fetchCartItems = async () => {
 
-    const updatedCart = items.filter(
-      (item) => item.id !== id
-    );
+    try {
 
-    localStorage.setItem(
-      "cart",
-      JSON.stringify(updatedCart)
-    );
+      const response = await fetch(
+        "http://localhost:5000/api/cart"
+      );
 
-    setItems(updatedCart);
+      const data = await response.json();
+
+      setItems(data);
+
+    } catch (error) {
+
+      console.log("Error fetching cart:", error);
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
+
+  /* ==============================
+     REMOVE ITEM
+  ============================== */
+
+  const removeItem = async (id) => {
+
+    try {
+
+      const response = await fetch(
+        `http://localhost:5000/api/cart/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      const data = await response.json();
+
+      console.log(data);
+
+      // UPDATE UI
+      setItems((prevItems) =>
+        prevItems.filter(
+          (item) => item._id !== id
+        )
+      );
+
+    } catch (error) {
+
+      console.log("Error removing item:", error);
+
+    }
+
   };
 
   return (
@@ -38,7 +82,14 @@ function Cart() {
         Shopping Cart
       </h1>
 
-      {items.length === 0 ? ( 
+      {/* LOADING */}
+      {loading ? (
+
+        <p className="empty">
+          Loading cart...
+        </p>
+
+      ) : items.length === 0 ? (
 
         <p className="empty">
           Cart is empty
@@ -52,24 +103,27 @@ function Cart() {
 
             <div
               className="cart-card"
-              key={item.id}
+              key={item._id}
             >
 
               <img
                 src={item.image}
-                alt={item.name}
+                alt={item.title}
               />
 
-              <h2>{item.name}</h2>
+              <h2>{item.title}</h2>
 
-              <p>{item.price}</p>
+              <p className="price">
+                ₹ {item.price}
+              </p>
 
               <button
+                className="remove-btn"
                 onClick={() =>
-                  removeItem(item.id)
+                  removeItem(item._id)
                 }
               >
-                Remove 
+                Remove ❌
               </button>
 
             </div>

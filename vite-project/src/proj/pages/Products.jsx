@@ -13,41 +13,86 @@ function Products() {
 
   /* ================= CART ================= */
 
-  const addToCart = (product) => {
+const addToCart = async (product) => {
 
-    const existingCart =
-      JSON.parse(localStorage.getItem("cart")) || [];
+  try {
 
-    const updatedCart = [...existingCart, product];
+    const response = await fetch(
+      "http://localhost:5000/api/cart",
+      {
+        method: "POST",
 
-    localStorage.setItem(
-      "cart",
-      JSON.stringify(updatedCart)
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          title: product.name,
+          price: product.price,
+          image: product.image,
+        }),
+      }
     );
 
+    const data = await response.json();
+
+    console.log(data);
+
+    alert("Added to cart successfully");
+
     navigate("/cart");
-  };
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert("Failed to add cart item");
+
+  }
+
+};
 
   /* ================= WISHLIST ================= */
 
-  const addToWishlist = (product) => {
+  
+const addToWishlist = async (product) => {
 
-    const existingWishlist =
-      JSON.parse(localStorage.getItem("wishlist")) || [];
+  try {
 
-    const updatedWishlist = [
-      ...existingWishlist,
-      product,
-    ];
+    const response = await fetch(
+      "http://localhost:5000/api/wishlist",
+      {
+        method: "POST",
 
-    localStorage.setItem(
-      "wishlist",
-      JSON.stringify(updatedWishlist)
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          title: product.name,
+          price: product.price,
+          image: product.image,
+        }),
+      }
     );
 
-    navigate("/wishlist");
-  };
+    const data = await response.json();
 
+    console.log(data);
+
+    alert("Added to wishlist successfully");
+
+    navigate("/wishlist");
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert("Failed to add wishlist item");
+
+  }
+
+};
   /* ================= POPUPS ================= */
 
   const openAbout = (product) => {
@@ -366,9 +411,9 @@ function Products() {
       category: "Anime",
       name: "Neon Wall Sign",
       price: "₹599",
-      image:
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1000",
-    },
+     image:
+     "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1000"
+    }, 
 
   ];
 

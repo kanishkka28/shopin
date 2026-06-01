@@ -123,7 +123,7 @@
 
 .info-card:hover h3,
 .info-card:hover p{
-    color: #fffaf5;
+    color: #e69443;
 }
 
 /* ===== BUTTON ===== */
@@ -135,7 +135,7 @@
     border: none;
     border-radius: 15px;
     background: linear-gradient(to right,#a67b5b,#8b5e3c);
-    color: white;
+    color: rgb(231, 185, 115);
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
@@ -154,7 +154,7 @@
     border-radius: 20px;
     overflow: hidden;
     height: 260px;
-    border: 1px solid #e6d5c3;
+    border: 1px solid #c79b6c;
     box-shadow: 0 10px 25px rgba(166,123,91,0.2);
 }
 

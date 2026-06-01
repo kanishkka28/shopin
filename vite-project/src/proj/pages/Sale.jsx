@@ -20,7 +20,7 @@ function Sale() {
       oldPrice: "₹7,999",
       newPrice: "₹4,999",
       image:
-        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=1000",
     },
 
     {
@@ -38,7 +38,8 @@ function Sale() {
       oldPrice: "₹5,499",
       newPrice: "₹3,499",
       image:
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000"
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1000",
+
     },
 
     {

@@ -59,12 +59,6 @@ function Home() {
             Explore Products
           </Link>
 
-          <Link
-            to="/sale"
-            className="sale-btn"
-          >
-            View Offers
-          </Link>
 
         </div>
 
