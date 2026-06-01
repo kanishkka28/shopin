@@ -12,20 +12,16 @@ function Products() {
     useState("All");
 
   /* ================= CART ================= */
-
 const addToCart = async (product) => {
-
   try {
 
     const response = await fetch(
       "http://localhost:5000/api/cart",
       {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           title: product.name,
           price: product.price,
@@ -36,20 +32,23 @@ const addToCart = async (product) => {
 
     const data = await response.json();
 
-    console.log(data);
+    console.log("Status:", response.status);
+    console.log("Response:", data);
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to add item");
+    }
 
     alert("Added to cart successfully");
-
     navigate("/cart");
 
   } catch (error) {
 
-    console.log(error);
+    console.log("FULL ERROR:", error);
 
-    alert("Failed to add cart item");
+    alert(error.message);
 
   }
-
 };
 
   /* ================= WISHLIST ================= */
