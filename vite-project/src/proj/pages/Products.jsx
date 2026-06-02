@@ -14,7 +14,7 @@ function Products() {
   /* ================= CART ================= */
 const addToCart = async (product) => {
   try {
-
+console.log("Adding product:", product);
     const response = await fetch(
       "http://localhost:5000/api/cart",
       {
@@ -22,6 +22,7 @@ const addToCart = async (product) => {
         headers: {
           "Content-Type": "application/json",
         },
+        
         body: JSON.stringify({
           title: product.name,
           price: product.price,
@@ -503,24 +504,25 @@ const addToWishlist = async (product) => {
                   className="cart-btn"
                   onClick={() => addToCart(p)}
                 >
-                  Buy Now
+                 Add to Cart
                 </button>
 
                 <button
+                className="cart-btn"
                   onClick={() => addToWishlist(p)}
                 >
-                  Wishlist ❤️
+                 Add to  Wishlist 
                 </button>
 
                 <button
-                  className="about-btn"
-                  onClick={() => openAbout(p)}
+                  className="cart-btn"
+                  onClick={() => About(p)}
                 >
-                  About
+                About the product
                 </button>
 
                 <button
-                  className="review-btn"
+                  className="cart-btn"
                   onClick={() => openReviews(p)}
                 >
                   Reviews

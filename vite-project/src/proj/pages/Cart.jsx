@@ -6,14 +6,15 @@ function Cart() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [editingId, setEditingId] = useState(null);
+  const [editedTitle, setEditedTitle] = useState("");
+
   /* ==============================
      FETCH CART ITEMS
   ============================== */
 
   useEffect(() => {
-
     fetchCartItems();
-
   }, []);
 
   const fetchCartItems = async () => {
@@ -41,6 +42,57 @@ function Cart() {
   };
 
   /* ==============================
+     UPDATE ITEM
+  ============================== */
+
+  const updateItem = async (id) => {
+
+    try {
+
+      const response = await fetch(
+        `http://localhost:5000/api/cart/${id}`,
+        {
+          method: "PUT",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            title: editedTitle,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      console.log(data);
+
+      setItems((prevItems) =>
+        prevItems.map((item) =>
+          item._id === id
+            ? {
+                ...item,
+                title: editedTitle,
+              }
+            : item
+        )
+      );
+
+      setEditingId(null);
+      setEditedTitle("");
+
+      alert("Item updated successfully");
+
+    } catch (error) {
+
+      console.log("Error updating item:", error);
+
+    }
+
+  };
+
+  /* ==============================
      REMOVE ITEM
   ============================== */
 
@@ -59,12 +111,13 @@ function Cart() {
 
       console.log(data);
 
-      // UPDATE UI
       setItems((prevItems) =>
         prevItems.filter(
           (item) => item._id !== id
         )
       );
+
+      alert("Item removed successfully");
 
     } catch (error) {
 
@@ -82,7 +135,6 @@ function Cart() {
         Shopping Cart
       </h1>
 
-      {/* LOADING */}
       {loading ? (
 
         <p className="empty">
@@ -111,11 +163,55 @@ function Cart() {
                 alt={item.title}
               />
 
-              <h2>{item.title}</h2>
+              {editingId === item._id ? (
+
+                <input
+                  type="text"
+                  value={editedTitle}
+                  onChange={(e) =>
+                    setEditedTitle(
+                      e.target.value
+                    )
+                  }
+                  className="edit-input"
+                />
+
+              ) : (
+
+                <h2>{item.title}</h2>
+
+              )}
 
               <p className="price">
-                ₹ {item.price}
+                {item.price}
               </p>
+
+              {editingId === item._id ? (
+
+                <button
+                  className="update-btn"
+                  onClick={() =>
+                    updateItem(item._id)
+                  }
+                >
+                  Save ✅
+                </button>
+
+              ) : (
+
+                <button
+                  className="update-btn"
+                  onClick={() => {
+                    setEditingId(item._id);
+                    setEditedTitle(
+                      item.title
+                    );
+                  }}
+                >
+                  Edit ✏️
+                </button>
+
+              )}
 
               <button
                 className="remove-btn"

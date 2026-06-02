@@ -6,7 +6,7 @@ function Borrowhub() {
   const navigate = useNavigate();
 
  const [days, setDays] = useState(1);
-
+const [popup, setPopup] = useState(false);
  
 
   const products = [
@@ -39,17 +39,56 @@ function Borrowhub() {
     return price + (d - 1) * 100;
   };
 
-  const handleBuy = (product) => {
-    const item = {
-      ...product,
-      rentDays: days,
-      rentPrice: getRentPrice(product.price, days)
-    };
+const handleBuy = async (product) => {
 
-    console.log("Added to cart:", item);
-
-    navigate("/cart");
+  const item = {
+    title: product.name,
+    price: `₹${getRentPrice(product.price, days)} (${days} Day Rent)`,
+    image: product.image,
   };
+
+  try {
+
+    const response = await fetch(
+      "http://localhost:5000/api/cart",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(item),
+      }
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+
+    if(response.ok){
+
+      setPopup(true);
+
+      setTimeout(() => {
+        setPopup(false);
+      }, 2500);
+
+    }else{
+
+      alert("Failed to add item");
+
+    }
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert("Server connection error");
+
+  }
+
+};
 
   return (
     <div className="rent-page">
@@ -91,7 +130,11 @@ function Borrowhub() {
           );
         })}
       </div>
-
+{popup && (
+  <div className="cart-popup">
+     Rental Product Added To Cart
+  </div>
+)}
     </div>
   );
 }

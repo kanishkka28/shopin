@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Sale.css";
 
 function Sale() {
-
+const [popup, setPopup] = useState(false);
   const saleProducts = [
 
     {
@@ -61,6 +61,54 @@ function Sale() {
     }
 
   ];
+  const addToCart = async (product) => {
+
+  try {
+
+    const response = await fetch(
+      "http://localhost:5000/api/cart",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          title: product.name,
+          price: product.newPrice,
+          image: product.image,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+
+  if(response.ok){
+
+  setPopup(true);
+
+  setTimeout(() => {
+    setPopup(false);
+  }, 2500);
+
+}else{
+
+  alert("Failed to add item");
+
+}
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert("Server connection error");
+
+  }
+
+};
 
   return (
     <div className="sale-page">
@@ -101,9 +149,12 @@ function Sale() {
 
               </div>
 
-              <button className="buy-btn">
-                Add To Cart
-              </button>
+             <button
+  className="buy-btn"
+  onClick={() => addToCart(product)}
+>
+  Add To Cart
+</button>
 
             </div>
 
@@ -112,7 +163,11 @@ function Sale() {
         ))}
 
       </div>
-
+{popup && (
+  <div className="cart-popup">
+     Product Added To Cart Successfully!
+  </div>
+)}
     </div>
   );
 }

@@ -67,24 +67,24 @@ function Profile() {
         <div className="profile-card">
 
           <img
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000"
+            src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
             alt="profile"
           />
 
           <div className="profile-info">
 
             <h1>
-              Kanish
+              Kanishkka
             </h1>
 
             <p>
-              Premium NeoCart Customer
+              Premium Veloura Customer
             </p>
 
             <div className="details">
 
               <span>
-                📧 kanish@gmail.com
+                📧 kanishkka@gmail.com
               </span>
 
               <span>
@@ -92,7 +92,7 @@ function Profile() {
               </span>
 
               <span>
-                📍 Chennai, Tamil Nadu
+                📍 Coimbatore, Tamil Nadu
               </span>
 
             </div>

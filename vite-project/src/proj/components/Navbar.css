@@ -133,58 +133,59 @@
 
 /* ===== PROFILE BUTTON ===== */
 
+/* ===== PROFILE BUTTON ===== */
+
 .profile-btn{
 
-    background:
-    linear-gradient(
-    to right,
-    #b08968,
-    #ddb892
-    );
+    background: #fffaf5;
 
-    color: #fffaf5;
+    color: #6f4e37 !important;
 
     padding: 10px 20px;
 
-    border-radius: 35px;
+    border-radius: 14px;
 
     text-decoration: none;
 
-    font-size: 11px;
+    font-size: 15px;
 
-    font-weight: 700;
+    font-weight: 600;
 
-    min-width: 150px;
+    min-width: 130px;
 
     text-align: center;
 
     transition: 0.4s;
 
-    border: 1px solid #c8a27a;
+    border: 1px solid #e6d5c3;
 
     box-shadow:
-    0 6px 15px rgba(176,137,104,0.35);
+    0 4px 10px rgba(0,0,0,0.04);
 
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
 }
 
-/* PROFILE HOVER */
+/* ===== PROFILE HOVER ===== */
 
 .profile-btn:hover{
 
     background:
     linear-gradient(
-    to right,
-    #8b5e3c,
-    #c8a27a
+        to right,
+        #c8a27a,
+        #a67b5b
     );
 
-    color: #ffffff;
+    color: #fffaf5 !important;
 
-    transform: scale(1.05);
+    transform: translateY(-3px);
 
     box-shadow:
-    0 10px 25px rgba(139,94,60,0.45);
-
+    0 10px 20px rgba(166,123,91,0.35);
 }
 
 /* ===== TOGGLER ===== */
@@ -271,4 +272,44 @@
         font-size: 30px;
     }
 
+}
+/* ===== CONTAINER ===== */
+
+.custom-navbar .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+
+.logo{
+    font-size: 38px;
+    font-weight: 800;
+    color: #7b5e57 !important;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+
+    height: 48px;          /* same height as buttons */
+    margin-right: 25px;
+
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+/* ===== NAVBAR MENU ===== */
+
+.navbar-collapse{
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navbar-nav{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
